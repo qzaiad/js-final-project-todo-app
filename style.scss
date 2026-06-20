@@ -1,0 +1,124 @@
+/**
+* - A pseudo-class targets an element in a particular state or condition.
+* -- :hover, :focus, :first-child
+* -- button:hover { background: blue; }
+* --- button is the element
+* --- :hover means "when the mouse is over the button".
+* - A pseudo-element targets a part of an element or generates virtual content.
+* -- p::first-line { font-weight: bold; }
+* --- Only the first line of the paragraph is styled.
+* -- button::before { content: "?? "; }
+* --- Result: <button>Click me</button>
+* --- Displays as: ?? Click me
+*
+* The ::before content doesn't exist in the HTML; CSS creates it.
+* :root -> pseudo-class that targets the root element of the document (<html> in HTML).
+ */
+//
+:root {
+  // Primary
+  --color-blue: hsl(220, 98%, 61%);
+  --color-bg-primary: linear-gradient(
+    hsl(192, 100%, 67%),
+    hsl(280, 87%, 65%)
+  );
+
+  // Light Theme
+  --color-light-bg: white;
+  --color-light-gray-50: hsl(0, 0%, 98%);
+  --color-light-gray-300: hsl(233, 11%, 84%);
+  --color-light-gray-600: hsl(236, 9%, 61%);
+  --color-light-purple-300: hsl(234, 39%, 85%);
+  --color-light-navy-850: hsl(235, 19%, 35%);
+
+  // Dark Theme
+  --color-dark-bg: black;
+  --color-dark-navy-900: hsl(235, 24%, 19%);
+  --color-dark-navy-950: hsl(235, 21%, 11%);
+  --color-dark-purple-100: hsl(236, 33%, 92%); // hover
+  --color-dark-purple-300: hsl(234, 39%, 85%);
+  --color-dark-purple-600: hsl(235, 16%, 43%);
+  --color-dark-purple-700: hsl(233, 14%, 35%);
+  --color-dark-purple-800: hsl(237, 14%, 26%);
+  --color-dark-gray-600: hsl(236, 9%, 61%);
+  
+  // Body
+
+  --font-size-18: 1.8rem;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-family: "Josefin Sans";
+}
+
+/**
+ * CSS Reset
+ * - The * selector matches every element on the page.
+ * - box-sizing: border-box;
+ * -- content-box: The specified width only applies to the content.
+ * --- actual width = .width + .margin + .padding + .border
+ * -- border-box: actual width = .width
+ * --- The padding and border are included inside the declared width.
+ * --- This makes layouts much easier to predict.
+ */
+* {
+  margin: 0;  // By default, browsers add margins to some elements: h1 { margin: 0.67em 0; }, p { margin: 1em 0; }
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  /**
+   * - This sets the font size of the root element (<html>) to 62% of the browser's default font size.
+   * - Most browsers use: html { font-size: 16px; } -> 16px × 62.5% = 10px -> 1rem = 10px
+   * - The root font size becomes approximately 10px.
+   * - It makes rem calculations easier.
+   */
+  font-size: 62.5%;
+}
+
+/**
+ * -webkit- ? Chrome, Safari, Edge (Chromium)
+ * -moz- ? Firefox
+ * - Purpose:
+ * -- Remove default page margin
+ * -- Set the site's main font
+ * -- Improve text rendering on supported browsers
+ */
+body {
+  margin: 0;  // Result: content starts at the very edge of the viewport.
+
+  // The browser will try "Josefin Sans". If unavailable, use any generic sans-serif font
+  font-family: var(--font-family), sans-serif;
+
+  /**
+   * A vendor-specific property mainly used by WebKit-based browsers (Chrome, Safari).
+   * - antialiased
+   * -- It changes how fonts are rendered and can make text appear smoother and thinner.
+   * --- Without it: Text may look slightly heavier.
+   * --- With it:    Text often looks cleaner and sharper.
+   */
+  -webkit-font-smoothing: antialiased;
+
+  /**
+   * It enables grayscale antialiasing for text rendering.
+   * This property has an effect only in specific browser/OS combinations.
+   */
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+body {
+ background-color: var(--color-light-bg);
+ background-image: url("./images/bg-desktop-light.jpg");
+ background-repeat: no-repeat;
+ /**
+  * - background-size: Controls the rendered size of the image:
+  * - e.g background-size: 100% 200px;
+  * -- First value = width
+  * -- Second value = height
+  * - background-size: cover; // Image fills the container, possibly cropping parts.
+  * - background-size: contain; // Entire image is visible, may leave empty space.
+  */
+ background-size: cover;
+}
