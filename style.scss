@@ -16,7 +16,11 @@
  */
 //
 :root {
+  // Background Image
+  --bg-image-height: 30rem;
+
   // Primary
+  --color-white: white;
   --color-blue: hsl(220, 98%, 61%);
   --color-bg-primary: linear-gradient(
     hsl(192, 100%, 67%),
@@ -43,11 +47,14 @@
   --color-dark-gray-600: hsl(236, 9%, 61%);
   
   // Body
-
   --font-size-18: 1.8rem;
+  --font-size-footer: 1.5rem;
   --font-weight-regular: 400;
   --font-weight-bold: 700;
-  --font-family: "Josefin Sans";
+  --font-family: "Josefin Sans", sans-serif;
+
+  --width-app: 61rem;
+  --hegiht-app: 50vh;
 }
 
 /**
@@ -70,7 +77,7 @@
 html {
   /**
    * - This sets the font size of the root element (<html>) to 62% of the browser's default font size.
-   * - Most browsers use: html { font-size: 16px; } -> 16px × 62.5% = 10px -> 1rem = 10px
+   * - Most browsers use: html { font-size: 16px; } -> 16px ï¿½ 62.5% = 10px -> 1rem = 10px
    * - The root font size becomes approximately 10px.
    * - It makes rem calculations easier.
    */
@@ -110,8 +117,8 @@ body {
 
 body {
  background-color: var(--color-light-bg);
- background-image: url("./images/bg-desktop-light.jpg");
- background-repeat: no-repeat;
+//  background-image: url("./images/bg-desktop-light.jpg");
+//  background-repeat: no-repeat;
  /**
   * - background-size: Controls the rendered size of the image:
   * - e.g background-size: 100% 200px;
@@ -120,5 +127,120 @@ body {
   * - background-size: cover; // Image fills the container, possibly cropping parts.
   * - background-size: contain; // Entire image is visible, may leave empty space.
   */
- background-size: cover;
+//  background-size: contain;
+}
+
+.container{
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; // Aligns flex items along the main axis of the current line of the flex container.
+  // align-items: flex-start;  // Aligns flex items along the cross axis of the current line of the flex container.
+}
+
+.bg-img{
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  background-image: url("./images/bg-desktop-light.jpg");
+  width: 100vw;
+  height: var(--bg-image-height);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.app{
+  min-height: var(--hegiht-app);
+  width: var(--width-app);
+  margin-top: 7rem;
+}
+
+.header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5rem;
+}
+
+.header__todo{
+  // display: inline-block; // .header.flex makes its children inline-block
+  text-transform: uppercase;
+  letter-spacing: 2rem;
+  color: var(--color-white);
+  font-size: 4rem;
+}
+
+// .header__img{
+  // height: 100%;
+  // width: 100%;
+  // aspect-ratio: 1;
+// }
+
+.task-list{
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  font-size: var(--font-size-18);
+  margin-top: 1rem;
+}
+
+
+.task-item{
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1.5rem;
+  height: 6rem;
+  background-color: var(--color-light-bg);
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  padding: 2rem 2rem;
+  border-bottom: 1px solid var(--color-light-gray-300);
+
+  // Select first child .task-item of its parent.
+  &:nth-child(1){
+    border-radius: 0.5rem;
+    margin-bottom: 3rem;
+  }
+}
+
+.task__checkbox{
+  width: 2.5rem;
+  // height: 1.5rem;
+  aspect-ratio: 1;
+  // margin-left: 1.5rem;
+  // background-color: black;
+  border: 1px solid var(--color-light-gray-300);
+  border-radius: 50%;
+}
+
+.task_input, .task_content{
+  // padding: 1.6rem 2.4rem;
+  width: 100%;
+  color: var(--color-light-navy-850);
+  font-size: var(--font-size-18);
+  background-color: var(--color-light-bg);
+  border: none;
+  border-radius: 0.5rem;
+  // box-shadow: 0rem 0.2rem 0.8rem rgba(0, 0, 0, 1.06);
+  outline: none;
+
+  &::placeholder{
+    color: var(--color-light-gray-600);
+  }
+}
+
+.task-item-footer{
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  font-size: var(--font-size-footer);
+  display: flex;
+  justify-content: space-between;
+}
+
+.task__filter{
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
 }
