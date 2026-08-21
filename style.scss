@@ -49,6 +49,7 @@
   // Body
   --font-size-18: 1.8rem;
   --font-size-footer: 1.5rem;
+  --font-size-delete: 3rem;
   --font-weight-regular: 400;
   --font-weight-bold: 700;
   --font-family: "Josefin Sans", sans-serif;
@@ -205,12 +206,24 @@ body {
   }
 }
 
+.task-item:not(.completed) .task__checkbox:hover{
+  cursor: pointer;
+  /*
+    * see following links to understand coloring only the border
+    * - https://codepen.io/editor/Qassem-Abu-Ahmad/pen/01a02310-e517-7d22-bce5-2d549f1bf625    
+    * - https://codepen.io/editor/Qassem-Abu-Ahmad/pen/01a020e8-aeb0-767a-83bc-3f784a31bf74
+    */
+  border: 1px solid transparent; // MUST be transparent to allow layers behind it to be visible
+  background: linear-gradient(white, white) padding-box, // First Layer on top of all layers: background image
+              var(--color-bg-primary) border-box // Last Layer behind all layers: background image;
+  }
+
+
 .task__checkbox{
   width: 2.5rem;
   // height: 1.5rem;
   aspect-ratio: 1;
   // margin-left: 1.5rem;
-  // background-color: black;
   border: 1px solid var(--color-light-gray-300);
   border-radius: 50%;
 }
@@ -243,4 +256,9 @@ body {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.task__delete{
+  visibility: hidden;
+  opacity: 0;
 }
