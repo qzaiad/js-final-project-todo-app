@@ -28,14 +28,19 @@
   );
 
   // Light Theme
+  --bg-image-light: url("./images/bg-desktop-light.jpg");
+  --toggle-icon-light: url("./images/icon-moon.svg");
   --color-light-bg: white;
   --color-light-gray-50: hsl(0, 0%, 98%);
   --color-light-gray-300: hsl(233, 11%, 84%);
   --color-light-gray-600: hsl(236, 9%, 61%);
   --color-light-purple-300: hsl(234, 39%, 85%);
   --color-light-navy-850: hsl(235, 19%, 35%);
+  --color-light-filter-action-hover: var(--color-light-navy-850);
 
   // Dark Theme
+  --bg-image-dark: url("./images/bg-desktop-dark.jpg");
+  --toggle-icon-dark: url("./images/icon-sun.svg");
   --color-dark-bg: black;
   --color-dark-navy-900: hsl(235, 24%, 19%);
   --color-dark-navy-950: hsl(235, 21%, 11%);
@@ -45,7 +50,17 @@
   --color-dark-purple-700: hsl(233, 14%, 35%);
   --color-dark-purple-800: hsl(237, 14%, 26%);
   --color-dark-gray-600: hsl(236, 9%, 61%);
-  
+  --color-dark-filter-action-hover: var(--color-dark-purple-100);
+
+  // global variables should be used
+  --bg-image: var(--bg-image-light);
+  --toggle-icon: var(--toggle-icon-light);
+  --color-bg: var(--color-light-bg);
+  --color-item: var(--color-light-navy-850);
+  --color-item-bg: var(--color-light-gray-50);
+  --color-checkbox-border: var(--color-light-gray-300);
+  --color-filter-action-hover: var(--color-light-filter-action-hover);
+
   // Body
   --font-size-18: 1.8rem;
   --font-size-filter: 1.5rem;
@@ -114,11 +129,12 @@ body {
    * This property has an effect only in specific browser/OS combinations.
    */
   -moz-osx-font-smoothing: grayscale;
+  transition: all 0.3s ease-in-out
 }
 
 
 body {
- background-color: var(--color-light-bg);
+ background-color: var(--color-bg);
 //  background-image: url("./images/bg-desktop-light.jpg");
 //  background-repeat: no-repeat;
  /**
@@ -144,7 +160,7 @@ body {
   top: 0;
   left: 0;
   z-index: -1;
-  background-image: url("./images/bg-desktop-light.jpg");
+  background-image: var(--bg-image);
   width: 100vw;
   height: var(--bg-image-height);
   background-size: cover;
@@ -173,14 +189,45 @@ body {
   font-size: 4rem;
 }
 
-.header__img{
-  content: url("./images/icon-moon.svg");
+.toggle__checkbox{
+  display: none;
+}
+
+.toggle__label{
+  content: var(--toggle-icon);
   transition: transform 0.3s ease-in-out;
 
   &:hover{
     transform: rotate(45deg);
   }
 }
+
+// This does not work becuase this will change --bg-image in scope of .toggle__checkbox
+// .toggle__checkbox:checked{
+//   --bg-image: var(--bg-image-dark);
+// }
+
+html:has(.toggle__checkbox:checked){
+  --bg-image: var(--bg-image-dark);
+  --toggle-icon: var(--toggle-icon-dark);
+  --color-bg: var(--color-dark-bg);
+  --color-item: var(--color-light-purple-300);
+  --color-item-bg: var(--color-dark-navy-900);
+  --color-checkbox-border: var(--color-dark-purple-700);
+  --color-filter-action-hover: var(--color-dark-filter-action-hover);
+}
+
+// .toggle__checkbox:checked + .toggle__label {
+//   content: url("./images/icon-sun.svg");
+// }
+
+// html:has(.toggle__checkbox:checked) .bg-img{
+//   background-image: url("./images/bg-desktop-dark.jpg");
+// }
+
+// html:has(.toggle__checkbox:checked) body{
+//   background-color: var(--color-dark-bg);
+// }
 
 .task-list{
   display: flex;
@@ -197,7 +244,7 @@ body {
   align-items: center;
   gap: 1.5rem;
   height: 6rem;
-  background-color: var(--color-light-bg);
+  background-color: var(--color-item-bg);
   border-top-left-radius: 0.5rem;
   border-top-right-radius: 0.5rem;
   padding: 2rem 2rem;
@@ -210,7 +257,8 @@ body {
 }
 
 .task-item:hover{
-  background-color: var(--color-light-gray-300);
+  // background-color: var(--color-light-gray-300);
+  background-color: color-mix(in srgb, var(--color-item-bg) 90%, var(--color-item) 10%);
 
   & .task__delete{
     visibility: visible;
@@ -232,7 +280,7 @@ body {
     * - https://codepen.io/editor/Qassem-Abu-Ahmad/pen/01a020e8-aeb0-767a-83bc-3f784a31bf74
     */
   border: 1px solid transparent; // MUST be transparent to allow layers behind it to be visible
-  background: linear-gradient(white, white) padding-box, // First Layer on top of all layers: background image
+  background: linear-gradient(var(--color-item-bg), var(--color-item-bg)) padding-box, // First Layer on top of all layers: background image
               var(--color-bg-primary) border-box // Last Layer behind all layers: background image;
   }
 
@@ -241,15 +289,15 @@ body {
   width: 2.5rem;
   // height: 1.5rem;
   aspect-ratio: 1;
-  background: white;
-  border: 1px solid var(--color-light-gray-300);
+  // background: var(--color-item-bg);
+  border: 1px solid var(--color-checkbox-border);
   border-radius: 50%;
 }
 
 .task-input__text, .task_content{
   // padding: 1.6rem 2.4rem;
   width: 100%;
-  color: var(--color-light-navy-850);
+  color: var(--color-item);
   font-size: var(--font-size-18);
   border: none;
   border-radius: 0.5rem;
@@ -262,7 +310,7 @@ body {
 }
 
 .task-input__text{
-  background-color: var(--color-light-bg);
+  background-color: var(--color-item-bg);
 }
 
 .task-item-filter{
@@ -278,10 +326,11 @@ body {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
+  font-weight: var(--font-weight-bold);
 
   &-action:hover{
-    // font-weight: var(--font-weight-bold);
-    color: var(--color-light-navy-850);
+    cursor: pointer;
+    color: var(--color-filter-action-hover);
   }
 }
 
