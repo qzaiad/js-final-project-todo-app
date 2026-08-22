@@ -55,9 +55,11 @@
   // global variables should be used
   --bg-image: var(--bg-image-light);
   --toggle-icon: var(--toggle-icon-light);
+  --checked-icon: url("./images/icon-check.svg");
   --color-bg: var(--color-light-bg);
   --color-item: var(--color-light-navy-850);
   --color-item-bg: var(--color-light-gray-50);
+  --color-item-completed: var(--color-light-gray-300);
   --color-checkbox-border: var(--color-light-gray-300);
   --color-filter-action-hover: var(--color-light-filter-action-hover);
 
@@ -215,19 +217,8 @@ html:has(.toggle__checkbox:checked){
   --color-item-bg: var(--color-dark-navy-900);
   --color-checkbox-border: var(--color-dark-purple-700);
   --color-filter-action-hover: var(--color-dark-filter-action-hover);
+  --color-item-completed: var(--color-dark-purple-700);
 }
-
-// .toggle__checkbox:checked + .toggle__label {
-//   content: url("./images/icon-sun.svg");
-// }
-
-// html:has(.toggle__checkbox:checked) .bg-img{
-//   background-image: url("./images/bg-desktop-dark.jpg");
-// }
-
-// html:has(.toggle__checkbox:checked) body{
-//   background-color: var(--color-dark-bg);
-// }
 
 .task-list{
   display: flex;
@@ -267,10 +258,23 @@ html:has(.toggle__checkbox:checked){
   }
 }
 
-// .task-item:hover .task__delete{
-//   visibility: visible;
-//   opacity: 1;
-// }
+.task-item.completed{
+  text-decoration: line-through;
+  color: var(--color-item-completed);
+
+  & .task_content{
+    color: var(--color-item-completed);
+  }
+
+  & .task__checkbox{
+    background: var(--color-bg-primary);
+
+    &:after{
+      content: var(--checked-icon);
+    }
+  }
+}
+
 
 .task-item:not(.completed) .task__checkbox:hover{
   cursor: pointer;
@@ -292,6 +296,10 @@ html:has(.toggle__checkbox:checked){
   // background: var(--color-item-bg);
   border: 1px solid var(--color-checkbox-border);
   border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .task-input__text, .task_content{
