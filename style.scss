@@ -173,11 +173,14 @@ body {
   font-size: 4rem;
 }
 
-// .header__img{
-  // height: 100%;
-  // width: 100%;
-  // aspect-ratio: 1;
-// }
+.header__img{
+  content: url("./images/icon-moon.svg");
+  transition: transform 0.3s ease-in-out;
+
+  &:hover{
+    transform: rotate(45deg);
+  }
+}
 
 .task-list{
   display: flex;
@@ -238,7 +241,7 @@ body {
   width: 2.5rem;
   // height: 1.5rem;
   aspect-ratio: 1;
-  // margin-left: 1.5rem;
+  background: white;
   border: 1px solid var(--color-light-gray-300);
   border-radius: 50%;
 }
