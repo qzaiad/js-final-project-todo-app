@@ -243,7 +243,7 @@ html:has(.toggle__checkbox:checked){
 }
 
 
-.task-item, .task-input, .task-item-filter{
+.task-item, .task-input, .task-item-filter, .task-item-filter-mobile{
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -335,7 +335,8 @@ html:has(.toggle__checkbox:checked){
   background-color: var(--color-item-bg);
 }
 
-.task-item-filter{
+.task-item-filter, .task-item-filter-mobile{
+  border-bottom: none;
   color: var(--color-light-gray-600);
   border-bottom-left-radius: 0.5rem;
   border-bottom-right-radius: 0.5rem;
@@ -344,7 +345,21 @@ html:has(.toggle__checkbox:checked){
   justify-content: space-between;
 }
 
-.task__filter{
+.task-item-filter{
+  box-shadow: 0rem 2rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.task-item-filter-mobile{
+  display: none;
+  margin-top: 1.5rem;
+  justify-content: center;
+
+  @media (max-width: 610px){
+    display: flex;
+  }
+}
+
+.task__filter, .task__filter-mobile{
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -360,6 +375,16 @@ html:has(.toggle__checkbox:checked){
   }
 }
 
+.task__filter{
+  @media (max-width: 610px){
+    display: none;
+  }
+}
+
+.task__filter-mobile{
+  gap: 2rem;
+}
+
 .task__delete{
   visibility: hidden;
   opacity: 0;
@@ -370,10 +395,8 @@ html:has(.toggle__checkbox:checked){
   text-align: center;
   font-size: var(--font-size-footer);
   color: var(--color-light-gray-600);
-}
 
-// @media (max-width: 610px){
-//   body{
-//     background-color: red;
-//   }
-// }
+  @media (max-width: 610px){
+    margin-top: 4rem;
+  }
+}
