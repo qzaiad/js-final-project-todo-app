@@ -29,6 +29,7 @@
 
   // Light Theme
   --bg-image-light: url("./images/bg-desktop-light.jpg");
+  --bg-image-light-mobile: url("./images/bg-mobile-light.jpg");
   --toggle-icon-light: url("./images/icon-moon.svg");
   --color-light-bg: white;
   --color-light-gray-50: hsl(0, 0%, 98%);
@@ -40,6 +41,7 @@
 
   // Dark Theme
   --bg-image-dark: url("./images/bg-desktop-dark.jpg");
+  --bg-image-dark-mobile: url("./images/bg-mobile-dark.jpg");
   --toggle-icon-dark: url("./images/icon-sun.svg");
   --color-dark-bg: black;
   --color-dark-navy-900: hsl(235, 24%, 19%);
@@ -62,6 +64,10 @@
   --color-item-completed: var(--color-light-gray-300);
   --color-checkbox-border: var(--color-light-gray-300);
   --color-filter-action-hover: var(--color-light-filter-action-hover);
+
+  @media (max-width: 610px){
+    --bg-image: var(--bg-image-light-mobile);
+  }
 
   // Body
   --font-size-18: 1.8rem;
@@ -173,7 +179,11 @@ body {
 .app{
   min-height: var(--hegiht-app);
   width: var(--width-app);
-  margin-top: 7rem;
+  padding: 7rem 2rem;
+
+  // @media (max-width: 610px){
+  //   padding: 7rem 2rem;
+  // }
 }
 
 .header{
@@ -218,6 +228,10 @@ html:has(.toggle__checkbox:checked){
   --color-checkbox-border: var(--color-dark-purple-700);
   --color-filter-action-hover: var(--color-dark-filter-action-hover);
   --color-item-completed: var(--color-dark-purple-700);
+
+  @media (max-width: 610px){
+    --bg-image: var(--bg-image-dark-mobile);
+  }
 }
 
 .task-list{
@@ -357,3 +371,9 @@ html:has(.toggle__checkbox:checked){
   font-size: var(--font-size-footer);
   color: var(--color-light-gray-600);
 }
+
+// @media (max-width: 610px){
+//   body{
+//     background-color: red;
+//   }
+// }
