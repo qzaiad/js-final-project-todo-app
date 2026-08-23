@@ -340,6 +340,10 @@ html:has(.toggle__checkbox:checked){
     cursor: pointer;
     color: var(--color-filter-action-hover);
   }
+
+  &--is-active{
+    color: var(--color-blue);
+  }
 }
 
 .task__delete{
