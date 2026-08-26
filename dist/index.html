@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32-DQjEQYWa.png">
+  
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100..700&display=swap" rel="stylesheet">
+  <title>Frontend Mentor | Todo app by Qassem Abu Ahmad</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <!-- <style>
+    .attribution { font-size: 0.6875rem; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style> -->
+  <link rel="stylesheet" crossorigin href="/assets/index-BnUkIfCX.css">
+</head>
+<body>
+  <div class="bg-img"> </div>
+  <div class="container">
+    <div class="app">
+
+      <header class="header">
+        <h1 class="header__todo">todo</h1>
+        <div>
+          <input class="toggle__checkbox" type="checkbox" id="toggle-theme" name="theme">
+          <label class="toggle__label" for="toggle-theme">
+        </div>
+      </header>
+
+      <ul class="task-list">
+        <li class="task-input">
+          <div class="task__checkbox"></div>
+          <input class="task-input__text" type="text" placeholder="Create a new todo...">
+        </li>
+
+        <li class="task-item completed">
+          <div class="task__checkbox"></div>
+          <p class="task_content">Complete online JavaScript course</p>
+          <img class="task__delete" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='18'%20height='18'%3e%3cpath%20fill='%23494C6B'%20fill-rule='evenodd'%20d='M16.97%200l.708.707L9.546%208.84l8.132%208.132-.707.707-8.132-8.132-8.132%208.132L0%2016.97l8.132-8.132L0%20.707.707%200%208.84%208.132%2016.971%200z'/%3e%3c/svg%3e" alt="delete item">
+        </li>
+
+        <li class="task-item">
+          <div class="task__checkbox"></div>
+          <p class="task_content">Jog around the park 3x</p>
+          <img class="task__delete" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='18'%20height='18'%3e%3cpath%20fill='%23494C6B'%20fill-rule='evenodd'%20d='M16.97%200l.708.707L9.546%208.84l8.132%208.132-.707.707-8.132-8.132-8.132%208.132L0%2016.97l8.132-8.132L0%20.707.707%200%208.84%208.132%2016.971%200z'/%3e%3c/svg%3e" alt="delete item">
+        </li>
+
+        <li class="task-item completed">
+          <div class="task__checkbox"></div>
+          <p class="task_content">10 minutes meditation</p>
+          <img class="task__delete" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='18'%20height='18'%3e%3cpath%20fill='%23494C6B'%20fill-rule='evenodd'%20d='M16.97%200l.708.707L9.546%208.84l8.132%208.132-.707.707-8.132-8.132-8.132%208.132L0%2016.97l8.132-8.132L0%20.707.707%200%208.84%208.132%2016.971%200z'/%3e%3c/svg%3e" alt="delete item">
+        </li>
+
+        <li class="task-item">
+          <div class="task__checkbox"></div>
+          <p class="task_content">Read for 1 hour</p>
+          <img class="task__delete" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='18'%20height='18'%3e%3cpath%20fill='%23494C6B'%20fill-rule='evenodd'%20d='M16.97%200l.708.707L9.546%208.84l8.132%208.132-.707.707-8.132-8.132-8.132%208.132L0%2016.97l8.132-8.132L0%20.707.707%200%208.84%208.132%2016.971%200z'/%3e%3c/svg%3e" alt="delete item">
+        </li>
+
+        <li class="task-item">
+          <div class="task__checkbox"></div>
+          <p class="task_content">Pick up groceries</p>
+          <img class="task__delete" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='18'%20height='18'%3e%3cpath%20fill='%23494C6B'%20fill-rule='evenodd'%20d='M16.97%200l.708.707L9.546%208.84l8.132%208.132-.707.707-8.132-8.132-8.132%208.132L0%2016.97l8.132-8.132L0%20.707.707%200%208.84%208.132%2016.971%200z'/%3e%3c/svg%3e" alt="delete item">
+        </li>
+
+        <li class="task-item">
+          <div class="task__checkbox"></div>
+          <p class="task_content">Complete Todo App on Fronend Mentor</p>
+          <img class="task__delete" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='18'%20height='18'%3e%3cpath%20fill='%23494C6B'%20fill-rule='evenodd'%20d='M16.97%200l.708.707L9.546%208.84l8.132%208.132-.707.707-8.132-8.132-8.132%208.132L0%2016.97l8.132-8.132L0%20.707.707%200%208.84%208.132%2016.971%200z'/%3e%3c/svg%3e" alt="delete item">
+        </li>
+
+        <li class="task-item-filter">
+          <div class="task__total-number">5 items left</div>
+          <div class="task__filter">
+            <div class="task__filter-action task__filter-all task__filter--is-active">All</div>
+            <div class="task__filter-action task__filter-active">Active</div>
+            <div class="task__filter-action task__filter-completed">Completed</div>
+          </div>
+          <div class="task__filter-action task__clear-completed">Clear Completed</div>
+        </li>
+
+        <li class="task-item-filter-mobile">
+          <div class="task__filter-mobile">
+            <div class="task__filter-action task__filter-all task__filter--is-active">All</div>
+            <div class="task__filter-action task__filter-active">Active</div>
+            <div class="task__filter-action task__filter-completed">Completed</div>
+          </div>
+        </li>
+
+        <li class="task-item-footer">
+          <p class="task-item-footer__content">Drag and drop to reorder list</p>
+        </li>
+
+      </ul>
+
+      <p class="footer">
+          <a href="https://almdrasa.com/" target="_blank">Almdrasa</a> JavaScript
+          <a href="https://www.frontendmentor.io/challenges/todo-app-Su1_KokOW" target="_blank">final project.</a>
+        Coded by <a href="https://github.com/qzaiad/" target="_blank">Qassem Abu Ahmad</a>
+      </p>
+
+    </div>
+  </div>
+
+
+  <!-- Todo -->
+
+  <!-- Add dynamic number -->
+    <!-- items left -->
+
+  <!-- All
+  Active 
+  Completed 
+
+  Clear Completed
+
+  Drag and drop to reorder list
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+  -->
+</body>
+</html>
