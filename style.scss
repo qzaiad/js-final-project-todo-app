@@ -31,8 +31,9 @@
   --bg-image-light: url("./images/bg-desktop-light.jpg");
   --bg-image-light-mobile: url("./images/bg-mobile-light.jpg");
   --toggle-icon-light: url("./images/icon-moon.svg");
-  --color-light-bg: white;
   --color-light-gray-50: hsl(0, 0%, 98%);
+  --color-light-white: hsl(0, 0%, 100%);
+  --color-light-bg: var(--color-light-gray-50); // white;
   --color-light-gray-300: hsl(233, 11%, 84%);
   --color-light-gray-600: hsl(236, 9%, 61%);
   --color-light-purple-300: hsl(234, 39%, 85%);
@@ -268,7 +269,13 @@ html:has(.toggle__checkbox:checked){
   & .task__delete{
     visibility: visible;
     opacity: 1;
-    
+  }
+}
+
+@media (max-width: 610px){
+  .task-item .task__delete{
+    visibility: visible;
+    opacity: 1;
   }
 }
 
@@ -353,6 +360,7 @@ html:has(.toggle__checkbox:checked){
   display: none;
   margin-top: 1.5rem;
   justify-content: center;
+  box-shadow: 0rem 2rem 1rem rgba(0, 0, 0, 0.1);
 
   @media (max-width: 610px){
     display: flex;
