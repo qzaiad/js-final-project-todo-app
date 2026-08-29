@@ -194,7 +194,7 @@ body {
   margin-bottom: 5rem;
 }
 
-.header__todo{
+.logo{
   // display: inline-block; // .header.flex makes its children inline-block
   text-transform: uppercase;
   letter-spacing: 2rem;
@@ -202,11 +202,11 @@ body {
   font-size: 4rem;
 }
 
-.toggle__checkbox{
+.theme__checkbox{
   display: none;
 }
 
-.toggle__label{
+.theme__toggle{
   content: var(--toggle-icon);
   transition: transform 0.3s ease-in-out;
 
@@ -215,12 +215,12 @@ body {
   }
 }
 
-// This does not work becuase this will change --bg-image in scope of .toggle__checkbox
-// .toggle__checkbox:checked{
+// This does not work becuase this will change --bg-image in scope of .theme__checkbox
+// .theme__checkbox:checked{
 //   --bg-image: var(--bg-image-dark);
 // }
 
-html:has(.toggle__checkbox:checked){
+html:has(.theme__checkbox:checked){
   --bg-image: var(--bg-image-dark);
   --toggle-icon: var(--toggle-icon-dark);
   --color-bg: var(--color-dark-bg);
