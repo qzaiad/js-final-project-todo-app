@@ -111,6 +111,32 @@ const tasksToHtml = (tasks) => {
   // console.log('tasksToHtml: result', result);
 }
 
+//---------Add event listeners on clicking the task's checkbox (circle)
+
+const toggleTask = (event, index) => {
+  console.log('toggleTask: index', index);
+  currentTasks[index].isCompleted = !currentTasks[index].isCompleted;
+  event.currentTarget.classList.toggle('completed');
+  /**
+   * this will re-renders the task list (rebuilds the DOM),
+   * which destroys and recreates all checkboxes ? so focus
+   * is lost because the element that had focus no longer exists.
+   * -> just save data to localStorage
+   */
+  // saveAndLoadTasks();
+  saveData(TASK_KEY, currentTasks);
+}
+
+const addEventHandlersForToggleTasks = () => {
+  const toggleElements = document.querySelectorAll('.task-item');
+  toggleElements?.forEach((toggleElement, index) => {
+    toggleElement.onclick = (event) => {
+      toggleTask(event, index);
+    }
+  });
+};
+
+//---------Load tasks---------
 const loadTasks = (newTask) => {
   currentTasks = fetchData(TASK_KEY);
   // console.log('loadTasks:currentTasks', currentTasks);
@@ -125,6 +151,7 @@ const loadTasks = (newTask) => {
   console.log('loadTasks: tasksHtml2', tasksHtml);
   taskListElement.innerHTML = tasksHtml;
   updateTotalNumberOfTasks();
+  addEventHandlersForToggleTasks();
 }
 
 const saveAndLoadTasks = () => {
