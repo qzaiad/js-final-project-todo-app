@@ -139,8 +139,8 @@ const addEventHandlersForToggleTasks = () => {
 //---------Add event listeners on clicking the task's checkbox (circle)
 
 const deleteTask = (event, index) => {
-  console.log('deleteTask: index', index);
-  if(!confirm(`Are you sure you want to delete take ${currentTasks[index].value}`)){
+  // console.log('deleteTask: index', index);
+  if(!confirm(`Are you sure you want to delete task ${currentTasks[index].value}?`)){
     return;
   }
   currentTasks.splice(index, 1);
@@ -160,6 +160,21 @@ const addEventHandlersForDeleteTasks = () => {
       deleteTask(event, index);
     }
   });
+};
+
+//---------Add event listener on clicking on "Clear Completed"
+
+const clearCompletedTasks = () => {
+  // console.log('deleteTask: index', index);
+  if(!confirm(`Are you sure you want to clear completed tasks?`)){
+    return;
+  }
+  currentTasks = currentTasks.filter(task => !task.isCompleted);
+  saveAndLoadTasks();
+}
+
+const addEventHandlersForClearCompletedTasks = () => {
+    clearElement.onclick = clearCompletedTasks;
 };
 
 //---------Load tasks---------
@@ -226,4 +241,5 @@ export const initOnStartUp = () => {
   console.log(taskCheckboxElements);
   loadDarkMode();
   loadTasks();
+  addEventHandlersForClearCompletedTasks();
 }
