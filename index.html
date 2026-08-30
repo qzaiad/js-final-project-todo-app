@@ -31,49 +31,51 @@
         </div>
       </header>
 
-      <ul class="task-list">
-        <li class="task-input">
-          <div class="task__checkbox"></div>
-          <input class="task-input__text" type="text" placeholder="Create a new todo...">
-        </li>
+      <div class="task-input">
+        <div class="task__checkbox"></div>
+        <input class="task-input__text" type="text" placeholder="Create a new todo...">
+      </div>
 
-        <li class="task-item completed">
+      <ul class="task-list">
+
+        <li class="task-item completed" data-index="1">
           <div class="task__checkbox"></div>
           <p class="task_content">Complete online JavaScript course</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
         </li>
 
-        <li class="task-item">
+        <li class="task-item" data-index="2">
           <div class="task__checkbox"></div>
           <p class="task_content">Jog around the park 3x</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
         </li>
 
-        <li class="task-item completed">
+        <li class="task-item completed" data-index="3">
           <div class="task__checkbox"></div>
           <p class="task_content">10 minutes meditation</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
         </li>
 
-        <li class="task-item">
+        <li class="task-item" data-index="4">
           <div class="task__checkbox"></div>
           <p class="task_content">Read for 1 hour</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
         </li>
 
-        <li class="task-item">
+        <li class="task-item" data-index="5">
           <div class="task__checkbox"></div>
           <p class="task_content">Pick up groceries</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
         </li>
 
-        <li class="task-item">
+        <li class="task-item" data-index="6">
           <div class="task__checkbox"></div>
           <p class="task_content">Complete Todo App on Fronend Mentor</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
         </li>
+      </ul>
 
-        <li class="task-item-filter">
+        <div class="task-item-filter">
           <div class="task__total-number">5 items left</div>
           <div class="task__filter">
             <div class="task__filter-action task__filter-all task__filter--is-active">All</div>
@@ -81,21 +83,19 @@
             <div class="task__filter-action task__filter-completed">Completed</div>
           </div>
           <div class="task__filter-action task__clear-completed">Clear Completed</div>
-        </li>
+        </div>
 
-        <li class="task-item-filter-mobile">
+        <div class="task-item-filter-mobile">
           <div class="task__filter-mobile">
             <div class="task__filter-action task__filter-all task__filter--is-active">All</div>
             <div class="task__filter-action task__filter-active">Active</div>
             <div class="task__filter-action task__filter-completed">Completed</div>
           </div>
-        </li>
+        </div>
 
-        <li class="task-item-footer">
+        <div class="task-item-footer">
           <p class="task-item-footer__content">Drag and drop to reorder list</p>
-        </li>
-
-      </ul>
+        </div>
 
       <p class="footer">
           <a href="https://almdrasa.com/" target="_blank">Almdrasa</a> JavaScript

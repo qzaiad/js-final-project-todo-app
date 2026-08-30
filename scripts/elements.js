@@ -1,5 +1,7 @@
 export const themeToggleCheckboxElement = document.querySelector(".theme__checkbox");
 
+export const taskListElement = document.querySelector(".task-list");
+
 export const clearElement = document.querySelector(".task__clear-completed");
 
 export const filterCompletedElements = document.querySelectorAll(".task__filter-completed");

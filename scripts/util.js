@@ -1,6 +1,7 @@
 // import * as elements from "./elements";
 import {
   themeToggleCheckboxElement,
+  taskListElement,
   clearElement,
   filterCompletedElements,
   filterActiveElements,
@@ -8,13 +9,90 @@ import {
   taskCheckboxElements,
 } from "./elements";
 
+const DARKMODE_KEY = 'darkmode';
+const TASK_KEY = 'tasks';
+
+let currentTasks; // Array of Objects
+
+const saveData = (key, value) => {
+  /**
+   * JSON.stringify() converts a JavaScript Object into JSON text.
+   * ["Ford", "Volvo", "BMW"] -> '["Ford", "Volvo", "BMW"]'
+   * 
+   * const person = {name: "John", age: 30, city: "New York"}; -> '{"name":"John","age":30,"city":"New York"}'
+   */
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+const fetchData = (key) => {
+  /**
+   * JSON.parse() converts JSON text into a JavaScript value.
+   * const person = JSON.parse('{"name":"John","age":30,"city":"New York"}'); -> js object
+   * const cars = JSON.parse('["Ford","Volvo","BMW"]') -> js array;
+   */
+  let data = localStorage.getItem(key); // string: if key not found -> null. if found and empty -> "" is returned
+  console.log('key', key, 'data', data);
+  return data ? JSON.parse(data) : [];
+}
+
+const isDarkMode = () => {
+  return localStorage.getItem(DARKMODE_KEY) !== null;
+}
+
+const taskToHtml = (task, index) => {
+  // console.log('taskToHtml: task', task, 'index', index);
+  return `
+        <li class="task-item" data-index="${index}">
+          <div class="task__checkbox"></div>
+          <p class="task_content">${task.value}</p>
+          <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
+        </li>
+`;
+}
+
+const emptyTaskList = `
+        <li class="empty-list">
+          <p class="empty-task-content">Task list is empty</p>
+        </li>
+`
+
+const tasksToHtml = (tasks) => {
+  let result = '';
+    tasks.forEach((task, index) => {
+      result += taskToHtml(task, index);
+    }
+  )
+  return result;
+  // console.log('tasksToHtml: result', result);
+}
+
+const loadTasks = (newTask) => {
+  currentTasks = fetchData(TASK_KEY);
+  // console.log('loadTasks:currentTasks', currentTasks);
+  if(newTask){
+    currentTasks.push(newTask)
+  }
+  let tasksHtml = tasksToHtml(currentTasks);
+  console.log('loadTasks: tasksHtml1', tasksHtml);
+  if(!tasksHtml){
+    tasksHtml = emptyTaskList
+  }
+  console.log('loadTasks: tasksHtml2', tasksHtml);
+  taskListElement.innerHTML = tasksHtml
+}
+
 
 export const initOnStartUp = () => {
   console.log("--------------------initOnStartUp--------------------");
-  console.log(themeToggleCheckboxElement);
+  console.log('themeToggleCheckboxElement', themeToggleCheckboxElement);
+  console.log(taskListElement);
   console.log(clearElement);
   console.log(filterCompletedElements);
   console.log(filterActiveElements);
   console.log(filterAllElements);
   console.log(taskCheckboxElements);
+  if(isDarkMode()){
+    themeToggleCheckboxElement.checked = true;
+  }
+  loadTasks();
 }
