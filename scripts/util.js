@@ -1,6 +1,7 @@
 // import * as elements from "./elements";
 import {
   themeToggleCheckboxElement,
+  themeToggleElement,
   taskListElement,
   clearElement,
   filterCompletedElements,
@@ -39,11 +40,35 @@ const isDarkMode = () => {
   return localStorage.getItem(DARKMODE_KEY) !== null;
 }
 
+const loadDarkMode = () => {
+  themeToggleCheckboxElement.checked = isDarkMode();
+}
+
+const saveThemeToggleCheckbox = () => {
+  if(themeToggleCheckboxElement.checked){
+    saveData(DARKMODE_KEY, '');
+  }else{
+    localStorage.removeItem(DARKMODE_KEY);
+  }
+}
+
+themeToggleElement.onclick = saveThemeToggleCheckbox;
+
+themeToggleElement.onkeydown = (event) => {
+  console.log(event);
+  if(event.key === 'Enter'){
+    themeToggleCheckboxElement.checked = !themeToggleCheckboxElement.checked;
+    themeToggleElement.onclick();
+  }
+  // return true iff tab should still work, otherwise use addEventListener() without return true
+  return true;
+}
+
 const taskToHtml = (task, index) => {
   // console.log('taskToHtml: task', task, 'index', index);
   return `
         <li class="task-item" data-index="${index}">
-          <div class="task__checkbox"></div>
+          <div class="task__checkbox" tabindex="0"  role="button"></div>
           <p class="task_content">${task.value}</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
         </li>
@@ -81,6 +106,10 @@ const loadTasks = (newTask) => {
   taskListElement.innerHTML = tasksHtml
 }
 
+const saveAndLoadTasks = () => {
+  saveData(TASK_KEY, currentTasks);
+  loadTasks();
+}
 
 export const initOnStartUp = () => {
   console.log("--------------------initOnStartUp--------------------");

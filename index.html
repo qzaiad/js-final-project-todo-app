@@ -27,49 +27,49 @@
         <h1 class="logo">todo</h1>
         <div class="theme">
           <input class="theme__checkbox" type="checkbox" id="theme-checkbox" name="theme">
-          <label class="theme__toggle" for="theme-checkbox">
+          <label class="theme__toggle" for="theme-checkbox" tabindex="0"  role="button">
         </div>
       </header>
 
       <div class="task-input">
-        <div class="task__checkbox"></div>
-        <input class="task-input__text" type="text" placeholder="Create a new todo...">
+        <div class="task__checkbox" tabindex="0"  role="button"></div>
+        <input class="task-input__text" type="text" placeholder="Create a new todo..." tabindex="0"  role="button" required>
       </div>
 
       <ul class="task-list">
 
-        <li class="task-item completed" data-index="1">
-          <div class="task__checkbox"></div>
+        <li class="task-item completed" data-index="0">
+          <div class="task__checkbox" tabindex="0"  role="button"></div>
           <p class="task_content">Complete online JavaScript course</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
         </li>
 
-        <li class="task-item" data-index="2">
-          <div class="task__checkbox"></div>
+        <li class="task-item" data-index="1">
+          <div class="task__checkbox" tabindex="0"  role="button"></div>
           <p class="task_content">Jog around the park 3x</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
         </li>
 
-        <li class="task-item completed" data-index="3">
-          <div class="task__checkbox"></div>
+        <li class="task-item completed" data-index="2">
+          <div class="task__checkbox" tabindex="0"  role="button"></div>
           <p class="task_content">10 minutes meditation</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
         </li>
 
-        <li class="task-item" data-index="4">
-          <div class="task__checkbox"></div>
+        <li class="task-item" data-index="3">
+          <div class="task__checkbox" tabindex="0"  role="button"></div>
           <p class="task_content">Read for 1 hour</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
         </li>
 
-        <li class="task-item" data-index="5">
-          <div class="task__checkbox"></div>
+        <li class="task-item" data-index="4">
+          <div class="task__checkbox" tabindex="0"  role="button"></div>
           <p class="task_content">Pick up groceries</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
         </li>
 
-        <li class="task-item" data-index="6">
-          <div class="task__checkbox"></div>
+        <li class="task-item" data-index="5">
+          <div class="task__checkbox" tabindex="0"  role="button"></div>
           <p class="task_content">Complete Todo App on Fronend Mentor</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
         </li>
@@ -78,18 +78,18 @@
         <div class="task-item-filter">
           <div class="task__total-number">5 items left</div>
           <div class="task__filter">
-            <div class="task__filter-action task__filter-all task__filter--is-active">All</div>
-            <div class="task__filter-action task__filter-active">Active</div>
-            <div class="task__filter-action task__filter-completed">Completed</div>
+            <div class="task__filter-action task__filter-all task__filter--is-active" tabindex="0"  role="button">All</div>
+            <div class="task__filter-action task__filter-active" tabindex="0"  role="button">Active</div>
+            <div class="task__filter-action task__filter-completed" tabindex="0"  role="button">Completed</div>
           </div>
-          <div class="task__filter-action task__clear-completed">Clear Completed</div>
+          <div class="task__filter-action task__clear-completed" tabindex="0"  role="button">Clear Completed</div>
         </div>
 
         <div class="task-item-filter-mobile">
           <div class="task__filter-mobile">
-            <div class="task__filter-action task__filter-all task__filter--is-active">All</div>
-            <div class="task__filter-action task__filter-active">Active</div>
-            <div class="task__filter-action task__filter-completed">Completed</div>
+            <div class="task__filter-action task__filter-all task__filter--is-active" tabindex="0"  role="button">All</div>
+            <div class="task__filter-action task__filter-active" tabindex="0"  role="button">Active</div>
+            <div class="task__filter-action task__filter-completed" tabindex="0"  role="button">Completed</div>
           </div>
         </div>
 
