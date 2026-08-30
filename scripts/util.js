@@ -116,7 +116,7 @@ const tasksToHtml = (tasks) => {
 const toggleTask = (event, index) => {
   console.log('toggleTask: index', index);
   currentTasks[index].isCompleted = !currentTasks[index].isCompleted;
-  event.currentTarget.classList.toggle('completed');
+  event.currentTarget.parentElement.classList.toggle('completed');
   /**
    * this will re-renders the task list (rebuilds the DOM),
    * which destroys and recreates all checkboxes ? so focus
@@ -128,7 +128,7 @@ const toggleTask = (event, index) => {
 }
 
 const addEventHandlersForToggleTasks = () => {
-  const toggleElements = document.querySelectorAll('.task-item');
+  const toggleElements = document.querySelectorAll('.task__checkbox');
   toggleElements?.forEach((toggleElement, index) => {
     toggleElement.onclick = (event) => {
       toggleTask(event, index);
