@@ -136,7 +136,7 @@ const addEventHandlersForToggleTasks = () => {
   });
 };
 
-//---------Add event listeners on clicking the task's checkbox (circle)
+//---------Add event listeners for clicking the task's checkbox (circle)
 
 const deleteTask = (event, index) => {
   // console.log('deleteTask: index', index);
@@ -162,7 +162,20 @@ const addEventHandlersForDeleteTasks = () => {
   });
 };
 
-//---------Add event listener on clicking on "Clear Completed"
+//---------Add event listener for clicking on "Clear Completed"
+
+const showTasks = (event, isCompleted=undefined) => {
+  const taskList = document.querySelectorAll('.task-item');
+  taskList.forEach((taskElement) => {
+    taskElement.style.display = '';
+    // !== for booleans is the same as xor
+    if((isCompleted !== undefined) && ((isCompleted === true) !== Boolean(taskElement.classList.contains('completed')))){  // not completed => hide it
+      taskElement.style.display = 'none';
+    }
+  });
+}
+
+//---------Add event listener for clicking on "Clear Completed"
 
 const clearCompletedTasks = () => {
   // console.log('deleteTask: index', index);
@@ -175,6 +188,7 @@ const clearCompletedTasks = () => {
 
 const addEventHandlersForClearCompletedTasks = () => {
     clearElement.onclick = clearCompletedTasks;
+    clearElement.onkeydown = clearCompletedTasks;
 };
 
 //---------Load tasks---------
@@ -242,4 +256,13 @@ export const initOnStartUp = () => {
   loadDarkMode();
   loadTasks();
   addEventHandlersForClearCompletedTasks();
+
+  filterCompletedElements.forEach((element) => {element.onclick = (event) => {showTasks(event, true); return true;};});
+  filterActiveElements.forEach((element) => {element.onclick = (event) => {showTasks(event, false); return true;};});
+  filterAllElements.forEach((element) => {element.onclick = (event) => {showTasks(event, undefined); return true;};});
+
+  filterCompletedElements.forEach((element) => {element.onkeydown = (event) => { if(event.key == 'Enter') { element.onclick(); }; return true;};});
+  filterActiveElements.forEach((element) => {element.onkeydown = (event) => { if(event.key == 'Enter') { element.onclick(); }; return true;};});
+  filterAllElements.forEach((element) => {element.onkeydown = (event) => { if(event.key == 'Enter') { element.onclick(); }; return true;};});
+
 }
