@@ -15,8 +15,10 @@ import {
 
 const DARKMODE_KEY = 'darkmode';
 const TASK_KEY = 'tasks';
+const FILTERTYPE_KEY = 'filter_type';
 
 let currentTasks; // Array of Objects
+let filterType = 'all'; // all/active/completed
 
 const saveData = (key, value) => {
   /**
@@ -51,9 +53,9 @@ const loadDarkMode = () => {
 
 const saveThemeToggleCheckbox = () => {
   if(themeToggleCheckboxElement.checked){
-    saveData(DARKMODE_KEY, '');
-  }else{
     localStorage.removeItem(DARKMODE_KEY);
+  }else{
+    saveData(DARKMODE_KEY, '');
   }
 }
 
@@ -80,8 +82,12 @@ const getNumberOfLeftTasks = () => {
 }
 
 const updateTotalNumberOfTasks = () => {
-console.log('updateTotalNumberOfTasks: currentTasks.length', currentTasks.length);
   totalTaskNumberElement.textContent = String(getNumberOfLeftTasks())
+}
+
+const loadFilterType = () => {
+  filterType = fetchData(FILTERTYPE_KEY);
+  showTasks(undefined, filterType);
 }
 
 const taskToHtml = (task, index) => {
@@ -164,8 +170,25 @@ const addEventHandlersForDeleteTasks = () => {
 
 //---------Add event listener for clicking on "Clear Completed"
 
-const showTasks = (event, isCompleted=undefined) => {
+const showTasks = (event, filter_type='all') => {
   const taskList = document.querySelectorAll('.task-item');
+  let isCompleted = undefined;
+  let markElements = filterAllElements;
+  if(filter_type === 'completed'){
+    isCompleted = true;
+    markElements = filterCompletedElements;
+  }
+  else if(filter_type === 'active'){
+    isCompleted = false;
+    markElements = filterActiveElements;
+  }
+  else if(filter_type !== 'all'){
+    throw 'Invalid filter_type'
+  }
+
+  filterType = filter_type;
+  saveData(FILTERTYPE_KEY, filter_type);
+
   taskList.forEach((taskElement) => {
     taskElement.style.display = '';
     // !== for booleans is the same as xor
@@ -173,6 +196,15 @@ const showTasks = (event, isCompleted=undefined) => {
       taskElement.style.display = 'none';
     }
   });
+  [...filterCompletedElements, ...filterActiveElements, ...filterAllElements].forEach((element) => {
+    element.classList.remove('task__filter--is-active');
+  });
+
+  [...markElements].forEach((element) => {
+    element.classList.add('task__filter--is-active');
+  });
+
+  
 }
 
 //---------Add event listener for clicking on "Clear Completed"
@@ -194,25 +226,26 @@ const addEventHandlersForClearCompletedTasks = () => {
 //---------Load tasks---------
 const loadTasks = (newTask) => {
   currentTasks = fetchData(TASK_KEY);
-  // console.log('loadTasks:currentTasks', currentTasks);
+  
   if(newTask){
     currentTasks.push(newTask)
   }
   let tasksHtml = tasksToHtml(currentTasks);
-  console.log('loadTasks: tasksHtml1', tasksHtml);
   if(!tasksHtml){
     tasksHtml = emptyTaskList;
   }
-  console.log('loadTasks: tasksHtml2', tasksHtml);
   taskListElement.innerHTML = tasksHtml;
   updateTotalNumberOfTasks();
+
   addEventHandlersForToggleTasks();
   addEventHandlersForDeleteTasks();
 }
 
 const saveAndLoadTasks = () => {
   saveData(TASK_KEY, currentTasks);
+  saveData(FILTERTYPE_KEY, filterType);
   loadTasks();
+  loadFilterType();
 }
 
 //---------Add a new task
@@ -245,21 +278,14 @@ newTaskCheckboxElement.onkeydown = (event) => {
 }
 
 export const initOnStartUp = () => {
-  console.log("--------------------initOnStartUp--------------------");
-  console.log('themeToggleCheckboxElement', themeToggleCheckboxElement);
-  console.log(taskListElement);
-  console.log(clearElement);
-  console.log(filterCompletedElements);
-  console.log(filterActiveElements);
-  console.log(filterAllElements);
-  console.log(taskCheckboxElements);
   loadDarkMode();
   loadTasks();
+  loadFilterType();
   addEventHandlersForClearCompletedTasks();
 
-  filterCompletedElements.forEach((element) => {element.onclick = (event) => {showTasks(event, true); return true;};});
-  filterActiveElements.forEach((element) => {element.onclick = (event) => {showTasks(event, false); return true;};});
-  filterAllElements.forEach((element) => {element.onclick = (event) => {showTasks(event, undefined); return true;};});
+  filterCompletedElements.forEach((element) => {element.onclick = (event) => {showTasks(event, 'completed'); return true;};});
+  filterActiveElements.forEach((element) => {element.onclick = (event) => {showTasks(event, 'active'); return true;};});
+  filterAllElements.forEach((element) => {element.onclick = (event) => {showTasks(event, 'all'); return true;};});
 
   filterCompletedElements.forEach((element) => {element.onkeydown = (event) => { if(event.key == 'Enter') { element.onclick(); }; return true;};});
   filterActiveElements.forEach((element) => {element.onkeydown = (event) => { if(event.key == 'Enter') { element.onclick(); }; return true;};});
