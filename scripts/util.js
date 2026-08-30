@@ -114,7 +114,7 @@ const tasksToHtml = (tasks) => {
 //---------Add event listeners on clicking the task's checkbox (circle)
 
 const toggleTask = (event, index) => {
-  console.log('toggleTask: index', index);
+  // console.log('toggleTask: index', index);
   currentTasks[index].isCompleted = !currentTasks[index].isCompleted;
   event.currentTarget.parentElement.classList.toggle('completed');
   /**
@@ -136,6 +136,32 @@ const addEventHandlersForToggleTasks = () => {
   });
 };
 
+//---------Add event listeners on clicking the task's checkbox (circle)
+
+const deleteTask = (event, index) => {
+  console.log('deleteTask: index', index);
+  if(!confirm(`Are you sure you want to delete take ${currentTasks[index].value}`)){
+    return;
+  }
+  currentTasks.splice(index, 1);
+  /**
+   * deleting an element directly from DOM will invalidate indexes in
+   * existing event listeners for delete tasks
+   */
+  // saveData(TASK_KEY, currentTasks);
+  // event.currentTarget.parentElement.remove();
+  saveAndLoadTasks();
+}
+
+const addEventHandlersForDeleteTasks = () => {
+  const deleteElements = document.querySelectorAll('.task__delete');
+  deleteElements?.forEach((deleteElement, index) => {
+    deleteElement.onclick = (event) => {
+      deleteTask(event, index);
+    }
+  });
+};
+
 //---------Load tasks---------
 const loadTasks = (newTask) => {
   currentTasks = fetchData(TASK_KEY);
@@ -152,6 +178,7 @@ const loadTasks = (newTask) => {
   taskListElement.innerHTML = tasksHtml;
   updateTotalNumberOfTasks();
   addEventHandlersForToggleTasks();
+  addEventHandlersForDeleteTasks();
 }
 
 const saveAndLoadTasks = () => {
