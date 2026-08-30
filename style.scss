@@ -300,7 +300,7 @@ html:has(.theme__checkbox:checked){
 }
 
 
-.task-item:not(.completed) .task__checkbox:hover{
+.task-item:not(.completed) .task__checkbox:hover, .new-task__checkbox:hover{
   cursor: pointer;
   /*
     * see following links to understand coloring only the border
@@ -313,7 +313,7 @@ html:has(.theme__checkbox:checked){
   }
 
 
-.task__checkbox{
+.task__checkbox, .new-task__checkbox{
   width: 2.5rem;
   // height: 1.5rem;
   aspect-ratio: 1;

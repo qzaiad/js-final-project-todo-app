@@ -2,12 +2,15 @@
 import {
   themeToggleCheckboxElement,
   themeToggleElement,
+  inputTextElement,
   taskListElement,
   clearElement,
   filterCompletedElements,
   filterActiveElements,
   filterAllElements,
   taskCheckboxElements,
+  newTaskCheckboxElement,
+  totalTaskNumberElement,
 } from "./elements";
 
 const DARKMODE_KEY = 'darkmode';
@@ -35,6 +38,8 @@ const fetchData = (key) => {
   console.log('key', key, 'data', data);
   return data ? JSON.parse(data) : [];
 }
+
+//---------Handle Toggle
 
 const isDarkMode = () => {
   return localStorage.getItem(DARKMODE_KEY) !== null;
@@ -64,10 +69,25 @@ themeToggleElement.onkeydown = (event) => {
   return true;
 }
 
+//---------Update total number of tasks
+
+const getNumberOfLeftTasks = () => {
+  let counter = 0;
+  currentTasks.forEach((currentTask) => {
+    counter += Number(!currentTask.isCompleted);
+  });
+  return counter;
+}
+
+const updateTotalNumberOfTasks = () => {
+console.log('updateTotalNumberOfTasks: currentTasks.length', currentTasks.length);
+  totalTaskNumberElement.textContent = String(getNumberOfLeftTasks())
+}
+
 const taskToHtml = (task, index) => {
   // console.log('taskToHtml: task', task, 'index', index);
   return `
-        <li class="task-item" data-index="${index}">
+        <li class="task-item ${task.isCompleted ? 'completed' : ''}" data-index="${index}">
           <div class="task__checkbox" tabindex="0"  role="button"></div>
           <p class="task_content">${task.value}</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
@@ -100,15 +120,45 @@ const loadTasks = (newTask) => {
   let tasksHtml = tasksToHtml(currentTasks);
   console.log('loadTasks: tasksHtml1', tasksHtml);
   if(!tasksHtml){
-    tasksHtml = emptyTaskList
+    tasksHtml = emptyTaskList;
   }
   console.log('loadTasks: tasksHtml2', tasksHtml);
-  taskListElement.innerHTML = tasksHtml
+  taskListElement.innerHTML = tasksHtml;
+  updateTotalNumberOfTasks();
 }
 
 const saveAndLoadTasks = () => {
   saveData(TASK_KEY, currentTasks);
   loadTasks();
+}
+
+//---------Add a new task
+
+const addTask = (event, isCompleted=false) => {
+  let newTask = inputTextElement.value.trim();
+  if(newTask){
+    currentTasks.push({value: newTask, isCompleted: isCompleted});
+    saveAndLoadTasks();
+    inputTextElement.value = '';
+  }
+  // return true iff tab should still work, otherwise use addEventListener() without return true
+  return true;
+}
+
+inputTextElement.onkeydown = (event) => {
+  if(event.key == 'Enter'){
+    addTask(event);
+  }
+};
+
+newTaskCheckboxElement.onclick = (event) => {
+  // event.preventDefault();
+  console.log('newTaskCheckboxElement.onclick', event);
+  return addTask(event, true);
+}
+
+newTaskCheckboxElement.onkeydown = (event) => {
+  return addTask(event, true);
 }
 
 export const initOnStartUp = () => {
@@ -120,8 +170,6 @@ export const initOnStartUp = () => {
   console.log(filterActiveElements);
   console.log(filterAllElements);
   console.log(taskCheckboxElements);
-  if(isDarkMode()){
-    themeToggleCheckboxElement.checked = true;
-  }
+  loadDarkMode();
   loadTasks();
 }
