@@ -37,7 +37,7 @@ const fetchData = (key) => {
    * const cars = JSON.parse('["Ford","Volvo","BMW"]') -> js array;
    */
   let data = localStorage.getItem(key); // string: if key not found -> null. if found and empty -> "" is returned
-  console.log('key', key, 'data', data);
+  // console.log('key', key, 'data', data);
   return data ? JSON.parse(data) : [];
 }
 
@@ -62,7 +62,7 @@ const saveThemeToggleCheckbox = () => {
 themeToggleElement.onclick = saveThemeToggleCheckbox;
 
 themeToggleElement.onkeydown = (event) => {
-  console.log(event);
+  // console.log(event);
   if(event.key === 'Enter'){
     themeToggleCheckboxElement.checked = !themeToggleCheckboxElement.checked;
     themeToggleElement.onclick();
@@ -93,7 +93,7 @@ const loadFilterType = () => {
 const taskToHtml = (task, index) => {
   // console.log('taskToHtml: task', task, 'index', index);
   return `
-        <li class="task-item ${task.isCompleted ? 'completed' : ''}" data-index="${index}">
+        <li class="task-item ${task.isCompleted ? 'completed' : ''}" data-index="${index}" draggable="true">
           <div class="task__checkbox" tabindex="0"  role="button"></div>
           <p class="task_content">${task.value}</p>
           <img class="task__delete" src="./images/icon-cross.svg" alt="delete item">
@@ -239,6 +239,7 @@ const loadTasks = (newTask) => {
 
   addEventHandlersForToggleTasks();
   addEventHandlersForDeleteTasks();
+  addEventHandlersForDragAndDrop();
 }
 
 const saveAndLoadTasks = () => {
@@ -269,13 +270,58 @@ inputTextElement.onkeydown = (event) => {
 
 newTaskCheckboxElement.onclick = (event) => {
   // event.preventDefault();
-  console.log('newTaskCheckboxElement.onclick', event);
+  // console.log('newTaskCheckboxElement.onclick', event);
   return addTask(event, true);
 }
 
 newTaskCheckboxElement.onkeydown = (event) => {
   return addTask(event, true);
 }
+
+
+const addEventHandlersForDragAndDrop = () => {
+  const items = document.querySelectorAll('.task-item[draggable]');
+  let draggedIndex = null;
+
+  items.forEach((item) => {
+
+    item.addEventListener('dragstart', () => {
+      draggedIndex = parseInt(item.dataset.index);
+      item.classList.add('task-item--dragging');
+    });
+
+    item.addEventListener('dragend', () => {
+      item.classList.remove('task-item--dragging');
+      document.querySelectorAll('.task-item')
+        .forEach(i => i.classList.remove('task-item--dragOver'));
+    });
+
+    item.addEventListener('dragover', (e) => {
+      e.preventDefault(); // required to allow drop
+      item.classList.add('task-item--dragOver');
+    });
+
+    item.addEventListener('dragleave', () => {
+      item.classList.remove('task-item--dragOver');
+    });
+
+    item.addEventListener('drop', () => {
+      const targetIndex = parseInt(item.dataset.index);
+      if (draggedIndex === null || draggedIndex === targetIndex) return;
+
+      // reorder current_tasks array
+      const [draggedTask] = currentTasks.splice(draggedIndex, 1);  // mutable. returns an arr with the removed elements
+      /**
+       * If start >= array.length, no element will be deleted, but the method
+       * will behave as an adding function, adding as many elements as provided.
+       */
+      currentTasks.splice(targetIndex, 0, draggedTask); // insert draggedTask at index targetIndex
+
+      saveAndLoadTasks();
+    });
+
+  });
+};
 
 export const initOnStartUp = () => {
   loadDarkMode();
@@ -290,5 +336,4 @@ export const initOnStartUp = () => {
   filterCompletedElements.forEach((element) => {element.onkeydown = (event) => { if(event.key == 'Enter') { element.onclick(); }; return true;};});
   filterActiveElements.forEach((element) => {element.onkeydown = (event) => { if(event.key == 'Enter') { element.onclick(); }; return true;};});
   filterAllElements.forEach((element) => {element.onkeydown = (event) => { if(event.key == 'Enter') { element.onclick(); }; return true;};});
-
 }

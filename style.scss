@@ -256,6 +256,19 @@ html:has(.theme__checkbox:checked){
   padding: 2rem 2rem;
   border-bottom: 1px solid var(--color-light-gray-300);
 }
+
+.task-item{
+
+  &--dragging {
+    opacity: 0.2;
+  }
+
+  &--dragOver {
+    border-top: 2px solid var(--color-blue); // visual drop target indicator
+  }
+
+}
+
 .empty-list{
   justify-content: center;
 }
