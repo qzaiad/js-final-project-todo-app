@@ -2,7 +2,7 @@
         <li class="task-item ${t.isCompleted?"completed":""}" data-index="${e}" draggable="true">
           <div class="task__checkbox" tabindex="0"  role="button"></div>
           <p class="task_content">${t.value}</p>
-          <img class="task__delete" src="./icon-cross.svg" alt="delete item">
+          <img class="task__delete" src="./assets/icon-cross.svg" alt="delete item">
         </li>
 `,F=`
         <li class="empty-list">
