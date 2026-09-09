@@ -210,8 +210,13 @@ body {
   content: var(--toggle-icon);
   transition: transform 0.3s ease-in-out;
 
-  &:hover{
-    transform: rotate(45deg);
+  /**
+    ?? A Warning About :hover on MobileOn desktop, :hover triggers when a mouse moves over an item. On mobile screens, :hover usually behaves exactly like a click but gets stuck in the hovered state until the user taps somewhere else on the screen. Avoid relying on :hover for critical mobile design layouts. [1] (https://stackoverflow.com/questions/35398546/css-hover-on-mobile-act-as-click), [2] (https://teamtreehouse.com/community/pseudoclass-hover-on-mobile-devices), [3] (https://stackoverflow.com/questions/23508598/css-hover-on-mobile-or-other-device-as-toggle)
+  */
+  @media (hover: hover) and (pointer: fine){
+    &:hover{
+      transform: rotate(45deg);
+    }
   }
 }
 
@@ -278,13 +283,15 @@ html:has(.theme__checkbox:checked){
   margin-bottom: 3rem;
 }
 
-.task-item:hover{
-  // background-color: var(--color-light-gray-300);
-  background-color: color-mix(in srgb, var(--color-item-bg) 90%, var(--color-item) 10%);
+@media (hover: hover) and (pointer: fine){
+  .task-item:hover{
+    // background-color: var(--color-light-gray-300);
+    background-color: color-mix(in srgb, var(--color-item-bg) 90%, var(--color-item) 10%);
 
-  & .task__delete{
-    visibility: visible;
-    opacity: 1;
+    & .task__delete{
+      visibility: visible;
+      opacity: 1;
+    }
   }
 }
 
@@ -314,16 +321,18 @@ html:has(.theme__checkbox:checked){
 
 
 .task-item:not(.completed) .task__checkbox:hover, .new-task__checkbox:hover{
-  cursor: pointer;
+  @media (hover: hover) and (pointer: fine){
+    cursor: pointer;
   /*
     * see following links to understand coloring only the border
     * - https://codepen.io/editor/Qassem-Abu-Ahmad/pen/01a02310-e517-7d22-bce5-2d549f1bf625    
     * - https://codepen.io/editor/Qassem-Abu-Ahmad/pen/01a020e8-aeb0-767a-83bc-3f784a31bf74
     */
-  border: 1px solid transparent; // MUST be transparent to allow layers behind it to be visible
-  background: linear-gradient(var(--color-item-bg), var(--color-item-bg)) padding-box, // First Layer on top of all layers: background image
-              var(--color-bg-primary) border-box // Last Layer behind all layers: background image;
+    border: 1px solid transparent; // MUST be transparent to allow layers behind it to be visible
+    background: linear-gradient(var(--color-item-bg), var(--color-item-bg)) padding-box, // First Layer on top of all layers: background image
+    var(--color-bg-primary) border-box // Last Layer behind all layers: background image;
   }
+}
 
 
 .task__checkbox, .new-task__checkbox{
@@ -393,9 +402,11 @@ html:has(.theme__checkbox:checked){
   gap: 1rem;
   font-weight: var(--font-weight-bold);
 
-  &-action:hover{
-    cursor: pointer;
-    color: var(--color-filter-action-hover);
+  @media (hover: hover) and (pointer: fine){
+    &-action:hover{
+      cursor: pointer;
+      color: var(--color-filter-action-hover);
+    }
   }
 
   &--is-active{
