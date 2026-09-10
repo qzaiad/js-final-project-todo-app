@@ -182,8 +182,8 @@ const showTasks = (event, filter_type='all') => {
     isCompleted = false;
     markElements = filterActiveElements;
   }
-  else if(filter_type !== 'all'){
-    throw 'Invalid filter_type'
+  else{
+    filter_type = 'all';
   }
 
   filterType = filter_type;
